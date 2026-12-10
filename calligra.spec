@@ -16,8 +16,8 @@
 
 Summary:	Set of office applications for KDE
 Name:		calligra
-Version:	26.08.3
-Release:	%{?snapshot:0.%{snapshot}.}3
+Version:	26.12.0
+Release:	%{?snapshot:0.%{snapshot}.}1
 Group:		Office
 License:	GPLv2+ and LGPLv2+ and GFDL
 Url:		https://www.calligra.org
