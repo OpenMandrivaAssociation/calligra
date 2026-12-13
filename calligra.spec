@@ -44,6 +44,7 @@ BuildRequires:	cmake(Qt6QuickWidgets)
 BuildRequires:	cmake(Qt6Sql)
 BuildRequires:	cmake(Qt6Keychain)
 BuildRequires:	cmake(ECM)
+BuildRequires:	cmake(QRtfReader)
 BuildRequires:	cmake(Eigen3)
 BuildRequires:	locales-extra-charsets
 BuildRequires:	ninja
@@ -211,23 +212,6 @@ Calligra library.
 
 %files -n %{libkoodf2}
 %{_libdir}/libkoodf2.so.*
-
-#--------------------------------------------------------------------
-
-%define oldlibRtfReader %mklibname RtfReader 18
-%define libRtfReader %mklibname RtfReader
-
-%package -n %{libRtfReader}
-Summary:        Calligra library
-Group:          System/Libraries
-%rename %{_lib}rtfreader14
-%rename %{oldlibRtfReader}
-
-%description -n %{libRtfReader}
-Calligra library.
-
-%files -n %{libRtfReader}
-%{_libdir}/libRtfReader.so.*
 
 #--------------------------------------------------------------------
 
@@ -643,7 +627,6 @@ Requires:	%{lib$lib} = %{EVRD}
 EOF
 done)}
 Requires:	%{libkowv2} = %{EVRD}
-Requires:	%{libRtfReader} = %{EVRD}
 Requires:	%{libkoodf2} = %{EVRD}
 
 %description devel
@@ -656,8 +639,12 @@ EOF
 done)}
 #{_libdir}/libgemini.so
 %{_libdir}/libkowv2.so
-%{_libdir}/libRtfReader.so
 %{_libdir}/libkoodf2.so
+%{_includedir}/calligra
+%{_includedir}/calligrastage
+%{_includedir}/calligrawords
+%{_includedir}/sheets
+%{_libdir}/cmake/CalligraQt6
 
 #--------------------------------------------------------------------
 
